@@ -164,11 +164,11 @@
         <h2 id="overall">Overall sessions</h2>
         <p>Every session. 2026 is the solid line. 2025 is the lighter line.</p>
         <div class="chart-wrap" id="overall-line"></div>
-        <p class="chart-note">Y-axis: sessions. The dashed line is the Channel 5 start. Blue bands are Channel 5 run times, including November 8–10 and November 15–17. The green band is Channel 5 bonus spots, October 2–9.</p>
+        <p class="chart-note">Y-axis: sessions. The dashed line is the Channel 5 start. Blue bands are Channel 5 run times, including November 8–10 and November 15–17. The green band is Channel 5 bonus spots, October 2–9. The pink band is the supplement sale, November 27–30.</p>
         <h2 id="direct">Direct sessions</h2>
         <p>Direct visits, same calendar days.</p>
         <div class="chart-wrap" id="direct-line"></div>
-        <p class="chart-note">Y-axis: sessions. Blue bands are Channel 5 run times, including November 8–10 and November 15–17. The green band is Channel 5 bonus spots, October 2–9.</p>
+        <p class="chart-note">Y-axis: sessions. Blue bands are Channel 5 run times, including November 8–10 and November 15–17. The green band is Channel 5 bonus spots, October 2–9. The pink band is the supplement sale, November 27–30.</p>
         <h2 id="daily">Daily detail</h2>
         <div class="table-scroll">
           <table>
@@ -299,7 +299,8 @@
       axis: "#6b7f78",
       grid: "#d7e2de",
       band: "#9ec3e6",
-      bonus: "#6fbf84"
+      bonus: "#6fbf84",
+      sale: "#f4a4c4"
     };
     function svgEl(name, attrs) {
       const el = document.createElementNS("http://www.w3.org/2000/svg", name);
@@ -311,6 +312,7 @@
     const launchIndex = days.findIndex((d) => d.label === "Sep 13");
     const CHANNEL_BANDS = [["Sep 13", "Sep 15"], ["Sep 20", "Sep 22"], ["Oct 11", "Oct 13"], ["Oct 18", "Oct 20"], ["Nov 8", "Nov 10"], ["Nov 15", "Nov 17"]];
     const BONUS_BANDS = [["Oct 2", "Oct 9"]];
+    const SALE_BANDS = [["Nov 27", "Nov 30"]];
     function shadeBands(svg, rows, xAt, pad, plotWidth, plotHeight, bands, fill) {
       bands.forEach(([start, end]) => {
         const i0 = rows.findIndex((row) => row.label === start);
@@ -385,7 +387,7 @@
       const iw = w - pad.l - pad.r, ih = h - pad.t - pad.b;
       const peak = Math.max(...days.flatMap((d) => series.map((s) => d[s.key])));
       const yMax = Math.ceil(peak / 100) * 100;
-      const svg = svgEl("svg", { viewBox: `0 0 ${w} ${h}`, width: "100%", role: "img", "aria-label": hostId === "overall-line" ? "Overall sessions, September 1 through December 2, 2025 and 2026, with Channel 5 run times shaded, including November 8 through 10 and November 15 through 17, and Channel 5 bonus spots shaded October 2 through 9" : "Direct sessions, September 1 through December 2, 2025 and 2026, with Channel 5 run times shaded, including November 8 through 10 and November 15 through 17, and Channel 5 bonus spots shaded October 2 through 9" });
+      const svg = svgEl("svg", { viewBox: `0 0 ${w} ${h}`, width: "100%", role: "img", "aria-label": hostId === "overall-line" ? "Overall sessions, September 1 through December 2, 2025 and 2026, with Channel 5 run times shaded, including November 8 through 10 and November 15 through 17, and Channel 5 bonus spots shaded October 2 through 9, and the supplement sale shaded November 27 through 30" : "Direct sessions, September 1 through December 2, 2025 and 2026, with Channel 5 run times shaded, including November 8 through 10 and November 15 through 17, and Channel 5 bonus spots shaded October 2 through 9, and the supplement sale shaded November 27 through 30" });
       for (let i = 0; i <= 4; i++) {
         const y = pad.t + (ih * i) / 4;
         const val = Math.round(yMax - (yMax * i) / 4);
@@ -397,6 +399,7 @@
       const xAt = (i) => pad.l + (iw * i) / (days.length - 1);
       const yAt = (v) => pad.t + ih - (v / yMax) * ih;
       shadeChannel5(svg, days, xAt, pad, iw, ih);
+      shadeBands(svg, days, xAt, pad, iw, ih, SALE_BANDS, COLORS.sale);
       if (launchIndex >= 0) {
         const x = xAt(launchIndex);
         svg.appendChild(svgEl("line", {
@@ -424,7 +427,7 @@
       host.appendChild(svg);
       const legend = document.createElement("div");
       legend.className = "legend";
-      legend.innerHTML = series.map((s) => `<span><i style="background:${s.color}"></i>${s.name}</span>`).join("") + `<span><i style="background:${COLORS.band}"></i>Channel 5 run times</span><span><i style="background:${COLORS.bonus}"></i>Channel 5 bonus spots</span>`;
+      legend.innerHTML = series.map((s) => `<span><i style="background:${s.color}"></i>${s.name}</span>`).join("") + `<span><i style="background:${COLORS.band}"></i>Channel 5 run times</span><span><i style="background:${COLORS.bonus}"></i>Channel 5 bonus spots</span><span><i style="background:${COLORS.sale}"></i>Supplement sale</span>`;
       host.appendChild(legend);
       attachHover(host, svg, days.length, xAt, (index) => {
         const row = days[index];
