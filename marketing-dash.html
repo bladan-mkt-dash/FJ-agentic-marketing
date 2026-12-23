@@ -164,11 +164,11 @@
         <h2 id="overall">Overall sessions</h2>
         <p>Every session. 2026 is the solid line. 2025 is the lighter line.</p>
         <div class="chart-wrap" id="overall-line"></div>
-        <p class="chart-note">Y-axis: sessions. The dashed line is the Channel 5 start. Blue bands are Channel 5 run times, including November 8–10, November 15–17, November 29–December 1, December 6–8, and December 13–15. The green band is Channel 5 bonus spots, October 2–9. The pink band is the supplement sale, November 27–30.</p>
+        <p class="chart-note">Y-axis: sessions. The dashed line is the Channel 5 start. Blue bands are Channel 5 run times, including November 8–10, November 15, November 29–December 1, December 6–8, and December 13–15. The green band is Channel 5 bonus spots, October 2–9. The pink band is the supplement sale, November 27–30.</p>
         <h2 id="direct">Direct sessions</h2>
         <p>Direct visits, same calendar days.</p>
         <div class="chart-wrap" id="direct-line"></div>
-        <p class="chart-note">Y-axis: sessions. Blue bands are Channel 5 run times, including November 8–10, November 15–17, November 29–December 1, December 6–8, and December 13–15. The green band is Channel 5 bonus spots, October 2–9. The pink band is the supplement sale, November 27–30.</p>
+        <p class="chart-note">Y-axis: sessions. Blue bands are Channel 5 run times, including November 8–10, November 15, November 29–December 1, December 6–8, and December 13–15. The green band is Channel 5 bonus spots, October 2–9. The pink band is the supplement sale, November 27–30.</p>
         <h2 id="daily">Daily detail</h2>
         <div class="table-scroll">
           <table>
@@ -192,7 +192,7 @@
           Each point is the Eastern Time date the discovery call was booked, from Sunday August 2
           through Sunday December 20. 2026 is the darker line. 2025 is the
           lighter line, on the same calendar day. Each year has its own trend, fit from
-          September 13 through December 20. Blue bands are Channel 5 run times, including November 8–10, November 15–17, November 29–December 1, December 6–8, and December 13–15. The green band is Channel 5 bonus spots, October 2–9.
+          September 13 through December 20. Blue bands are Channel 5 run times, including November 8–10, November 15, November 29–December 1, December 6–8, and December 13–15. The green band is Channel 5 bonus spots, October 2–9.
         </p>
         <div class="stats">
           <div class="stat"><strong>937</strong><span>2026 · Aug 2–Dec 20 · +26.6% vs 2025</span></div>
@@ -201,7 +201,7 @@
           <div class="stat"><strong>521</strong><span>2025 trend window, same days</span></div>
         </div>
         <div class="chart-wrap" id="bookings-line"></div>
-        <p class="chart-note">Y-axis: calls booked. Each trend is a straight line fit to September 13–December 20, in that year’s line color. Blue bands are Channel 5 run times, including November 8–10, November 15–17, November 29–December 1, December 6–8, and December 13–15. The green band is Channel 5 bonus spots, October 2–9. December 20 is a full day for both years.</p>
+        <p class="chart-note">Y-axis: calls booked. Each trend is a straight line fit to September 13–December 20, in that year’s line color. Blue bands are Channel 5 run times, including November 8–10, November 15, November 29–December 1, December 6–8, and December 13–15. The green band is Channel 5 bonus spots, October 2–9. December 20 is a full day for both years.</p>
 
 
         <h2 id="confirmed">Confirmed and showed</h2>
@@ -209,7 +209,7 @@
           The same booking dates as the chart above, limited to appointments whose current
           status is Confirmed or Showed. 2026 is the darker line. 2025 is the lighter line,
           on the same calendar day. Each year has its own trend, fit from September 13 through
-          December 20. Blue bands are Channel 5 run times, including November 8–10, November 15–17, November 29–December 1, December 6–8, and December 13–15. The green band is Channel 5 bonus spots, October 2–9.
+          December 20. Blue bands are Channel 5 run times, including November 8–10, November 15, November 29–December 1, December 6–8, and December 13–15. The green band is Channel 5 bonus spots, October 2–9.
         </p>
         <div class="stats">
           <div class="stat"><strong>659</strong><span>2026 · Aug 2–Dec 20 · +3.3% vs 2025</span></div>
@@ -218,7 +218,7 @@
           <div class="stat"><strong>438</strong><span>2025 trend window, same days</span></div>
         </div>
         <div class="chart-wrap" id="confirmed-line"></div>
-        <p class="chart-note">Y-axis: calls booked that are still Confirmed or Showed. Each trend is a straight line fit to September 13–December 20, in that year’s line color. Blue bands are Channel 5 run times, including November 8–10, November 15–17, November 29–December 1, December 6–8, and December 13–15. The green band is Channel 5 bonus spots, October 2–9. Showed is rarely marked, so most of these are still Confirmed.</p>
+        <p class="chart-note">Y-axis: calls booked that are still Confirmed or Showed. Each trend is a straight line fit to September 13–December 20, in that year’s line color. Blue bands are Channel 5 run times, including November 8–10, November 15, November 29–December 1, December 6–8, and December 13–15. The green band is Channel 5 bonus spots, October 2–9. Showed is rarely marked, so most of these are still Confirmed.</p>
 
         <h2 id="october">October, 2023–2026</h2>
         <p>Full month of October, counted on the date the call was booked.</p>
@@ -310,7 +310,7 @@
     const WEEKDAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
     const MONTHS = { Jan: 0, Feb: 1, Mar: 2, Apr: 3, May: 4, Jun: 5, Jul: 6, Aug: 7, Sep: 8, Oct: 9, Nov: 10, Dec: 11 };
     const launchIndex = days.findIndex((d) => d.label === "Sep 13");
-    const CHANNEL_BANDS = [["Sep 13", "Sep 15"], ["Sep 20", "Sep 22"], ["Oct 11", "Oct 13"], ["Oct 18", "Oct 20"], ["Nov 8", "Nov 10"], ["Nov 15", "Nov 17"], ["Nov 29", "Dec 1"], ["Dec 6", "Dec 8"], ["Dec 13", "Dec 15"]];
+    const CHANNEL_BANDS = [["Sep 13", "Sep 15"], ["Sep 20", "Sep 22"], ["Oct 11", "Oct 13"], ["Oct 18", "Oct 20"], ["Nov 8", "Nov 10"], ["Nov 15", "Nov 15"], ["Nov 29", "Dec 1"], ["Dec 6", "Dec 8"], ["Dec 13", "Dec 15"]];
     const BONUS_BANDS = [["Oct 2", "Oct 9"]];
     const SALE_BANDS = [["Nov 27", "Nov 30"]];
     function shadeBands(svg, rows, xAt, pad, plotWidth, plotHeight, bands, fill) {
@@ -387,7 +387,7 @@
       const iw = w - pad.l - pad.r, ih = h - pad.t - pad.b;
       const peak = Math.max(...days.flatMap((d) => series.map((s) => d[s.key])));
       const yMax = Math.ceil(peak / 100) * 100;
-      const svg = svgEl("svg", { viewBox: `0 0 ${w} ${h}`, width: "100%", role: "img", "aria-label": hostId === "overall-line" ? "Overall sessions, September 1 through December 20, 2025 and 2026, with Channel 5 run times shaded, including November 8 through 10, November 15 through 17, November 29 through December 1, December 6 through 8, and December 13 through 15, and Channel 5 bonus spots shaded October 2 through 9, and the supplement sale shaded November 27 through 30" : "Direct sessions, September 1 through December 20, 2025 and 2026, with Channel 5 run times shaded, including November 8 through 10, November 15 through 17, November 29 through December 1, December 6 through 8, and December 13 through 15, and Channel 5 bonus spots shaded October 2 through 9, and the supplement sale shaded November 27 through 30" });
+      const svg = svgEl("svg", { viewBox: `0 0 ${w} ${h}`, width: "100%", role: "img", "aria-label": hostId === "overall-line" ? "Overall sessions, September 1 through December 20, 2025 and 2026, with Channel 5 run times shaded, including November 8 through 10, November 15, November 29 through December 1, December 6 through 8, and December 13 through 15, and Channel 5 bonus spots shaded October 2 through 9, and the supplement sale shaded November 27 through 30" : "Direct sessions, September 1 through December 20, 2025 and 2026, with Channel 5 run times shaded, including November 8 through 10, November 15, November 29 through December 1, December 6 through 8, and December 13 through 15, and Channel 5 bonus spots shaded October 2 through 9, and the supplement sale shaded November 27 through 30" });
       for (let i = 0; i <= 4; i++) {
         const y = pad.t + (ih * i) / 4;
         const val = Math.round(yMax - (yMax * i) / 4);
@@ -547,7 +547,7 @@
         viewBox: `0 0 ${w} ${h}`,
         width: "100%",
         role: "img",
-        "aria-label": "Discovery calls booked that are still Confirmed or Showed, August 2 through December 20. 2026 is the darker line and 2025 is the lighter line. Each trend matches that year's line color and runs from September 13 through December 20. Channel 5 run times, including November 8 through 10, November 15 through 17, November 29 through December 1, December 6 through 8, and December 13 through 15, and bonus spots are shaded."
+        "aria-label": "Discovery calls booked that are still Confirmed or Showed, August 2 through December 20. 2026 is the darker line and 2025 is the lighter line. Each trend matches that year's line color and runs from September 13 through December 20. Channel 5 run times, including November 8 through 10, November 15, November 29 through December 1, December 6 through 8, and December 13 through 15, and bonus spots are shaded."
       });
       for (let i = 0; i <= 4; i++) {
         const y = pad.t + (ih * i) / 4;
@@ -620,7 +620,7 @@
         viewBox: `0 0 ${w} ${h}`,
         width: "100%",
         role: "img",
-        "aria-label": "Discovery calls booked each day from August 2 through December 20, 2026 as the darker line and 2025 as the lighter line, each with its own trend from September 13 through December 20, Channel 5 run times shaded, including November 8 through 10, November 15 through 17, November 29 through December 1, December 6 through 8, and December 13 through 15, and Channel 5 bonus spots shaded October 2 through 9"
+        "aria-label": "Discovery calls booked each day from August 2 through December 20, 2026 as the darker line and 2025 as the lighter line, each with its own trend from September 13 through December 20, Channel 5 run times shaded, including November 8 through 10, November 15, November 29 through December 1, December 6 through 8, and December 13 through 15, and Channel 5 bonus spots shaded October 2 through 9"
       });
       for (let i = 0; i <= 4; i++) {
         const y = pad.t + (ih * i) / 4;
